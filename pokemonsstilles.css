@@ -1,0 +1,224 @@
+
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #2a2a72, #009ffd);
+  position: relative;
+  color: #fff;
+  padding: 50px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+
+  /* Várias imagens como backgrounds posicionados */
+  background-image:
+    url('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png'),
+    url('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/150.png'),
+    url('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png'),
+    url('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/133.png'),
+    url('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/39.png');
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+  background-position:
+    10% 15%,
+    85% 10%,
+    30% 80%,
+    70% 70%,
+    50% 50%;
+  background-size:
+    120px 120px,
+    160px 160px,
+    100px 100px,
+    110px 110px,
+    90px 90px;
+
+  /* Opacidade e blur para um efeito delicado */
+  filter: brightness(0.85);
+}
+
+
+
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Fundo com ilustrações de Pokémons */
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #2a2a72, #009ffd);
+  position: relative;
+  color: #fff;
+  padding: 50px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+}
+
+/* Pokémons no fundo com blur e opacidade baixa */
+body::before {
+  content: "";
+  position: fixed;
+  top: 10%;
+  left: 5%;
+  width: 200px;
+  height: 200px;
+  background: url('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png') no-repeat center center;
+  background-size: contain;
+  opacity: 0.15;
+  filter: blur(2px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  bottom: 15%;
+  right: 10%;
+  width: 250px;
+  height: 250px;
+  background: url('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/150.png') no-repeat center center;
+  background-size: contain;
+  opacity: 0.1;
+  filter: blur(3px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Título */
+h1 {
+  font-size: 3.8rem;
+  font-weight: 700;
+  color: #f7df1e;
+  letter-spacing: 0.2em;
+  text-shadow:
+    1.5px 1.5px 5px rgba(0, 0, 0, 0.6),
+    0 0 15px #f7df1e;
+  margin-bottom: 50px;
+  text-transform: uppercase;
+}
+
+/* Área de busca */
+.search {
+  display: flex;
+  gap: 15px;
+  max-width: 600px;
+  width: 100%;
+  margin-bottom: 40px;
+}
+
+#pokemonInput {
+  flex-grow: 1;
+  padding: 18px 26px;
+  font-size: 1.3rem;
+  border-radius: 30px;
+  border: none;
+  outline: none;
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  box-shadow:
+    inset 2px 2px 5px rgba(255, 255, 255, 0.3),
+    inset -2px -2px 5px rgba(0, 0, 0, 0.3);
+  transition: background-color 0.3s ease;
+  font-weight: 600;
+}
+
+#pokemonInput::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 500;
+}
+
+#pokemonInput:focus {
+  background-color: rgba(255, 255, 255, 0.35);
+  box-shadow:
+    inset 2px 2px 10px rgba(255, 255, 255, 0.7),
+    inset -2px -2px 10px rgba(0, 0, 0, 0.7);
+}
+
+/* Botão */
+#searchBtn {
+  padding: 18px 38px;
+  font-size: 1.3rem;
+  border-radius: 30px;
+  border: none;
+  background: #f7df1e;
+  color: #1e3c72;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow:
+    0 5px 15px rgba(247, 223, 30, 0.5);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+#searchBtn:hover {
+  background: #fde428;
+  box-shadow:
+    0 8px 25px rgba(253, 228, 40, 0.7);
+}
+
+/* Resultado: inicialmente escondido para evitar quadrado */
+.result {
+  max-width: 500px;
+  background-color: rgba(0,0,0,0.4);
+  backdrop-filter: saturate(180%) blur(8px);
+  border-radius: 25px;
+  padding: 35px 40px;
+  color: #fff;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.7);
+}
+
+.result.active {
+  display: flex;
+}
+
+.result img {
+  width: 280px;
+  height: 280px;
+  object-fit: contain;
+  margin-bottom: 25px;
+  filter: drop-shadow(2px 4px 3px rgba(0,0,0,0.3));
+}
+
+.result h2 {
+  font-size: 2.8rem;
+  margin-bottom: 12px;
+  text-transform: capitalize;
+  text-shadow: 0 0 8px #f7df1e;
+}
+
+.result p {
+  font-size: 1.4rem;
+  margin: 7px 0;
+  text-shadow: 0 0 5px rgba(0,0,0,0.5);
+}
+
+/* Responsividade */
+@media (max-width: 650px) {
+  h1 {
+    font-size: 3rem;
+  }
+  #pokemonInput {
+    font-size: 1.1rem;
+  }
+  #searchBtn {
+    font-size: 1.1rem;
+  }
+  .result img {
+    width: 200px;
+    height: 200px;
+  }
+  .result h2 {
+    font-size: 2rem;
+  }
+  .result p {
+    font-size: 1.1rem;
+  }
+}
