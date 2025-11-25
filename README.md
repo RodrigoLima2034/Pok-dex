@@ -27,7 +27,7 @@ git clone https://github.com/RodrigoLima2034/Pok-dex.git
 ![Demonstração](https://github.com/user-attachments/assets/8944ca62-cb68-4c3a-b6e2-fd45319b73bb)
 
 ## **🤝 Autor**  
-LinkedIn: [Seu Perfil do LinkedIn]  
+LinkedIn: [www.linkedin.com/in/rodrigo-pereira-lima-268305170]  
 GitHub: [https://github.com/RodrigoLima2034](https://github.com/RodrigoLima2034)
 
 Desenvolvido por Rodrigo Lima.  
